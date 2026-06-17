@@ -1,8 +1,7 @@
 <?php 
 include("fonction.php");
 $departements=get_departments();
-session_start();
-se
+
 ?>
 
 <!DOCTYPE html>
@@ -38,6 +37,7 @@ se
                         <th width="200" class="align-middle">NUMERO DEPARTEMENT</th>
                         <th width="200" class="align-middle">NOM DEPARTEMENT</th>
                         <th width="200" class="align-middle">MANAGER NAME</th>
+                        <th width="200" class="align-middle">NOMBRE D'EMPLOYEES</th>
                         <th width="200" class="align-middle">LISTE EMPLOYEES</th>
                     </tr>
                 </thead>
@@ -52,6 +52,8 @@ se
                             echo $dep[0]["first_name"]; ?>     
                             <?php echo $dep[0]["last_name"]; ?>
                         </td>
+                        <td class="text-center fw-bold"><?php $nombre=get_nombre_emp($l["dept_name"]) ;
+                       echo $nombre[0]["nombre"];  ?></td>
                         <td class="text-center">
                             <a href="employee_depart.php?depart=<?php echo $l['dept_name'] ?>" 
                                class="btn btn-primary btn-sm">

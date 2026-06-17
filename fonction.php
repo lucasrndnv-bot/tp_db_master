@@ -60,5 +60,14 @@ function get_salary($num){
     mysqli_free_result($news_req);
     return $result;
 }
+function get_nombre_emp($depart){
+    $sql="select count(first_name) as nombre from employees join dept_emp on employees.emp_no=dept_emp.emp_no join departments on dept_emp.dept_no=departments.dept_no where departments.dept_name='$depart'";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
 
 ?>
