@@ -90,4 +90,14 @@ function count_employee_depart($depart){
     mysqli_free_result($news_req);
     return $result['total'];
 }
+function get_nombre_salaire(){
+    $sql="select titles.title as emploi,count(first_name) as nombre, avg(salary) as salaire from salaries join employees on employees.emp_no=salaries.emp_no join titles on employees.emp_no=titles.emp_no group by titles.title";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+
 ?>
