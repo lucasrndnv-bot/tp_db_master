@@ -1,9 +1,12 @@
 <?php 
 include("fonction.php");
 $depart=$_GET["depart"];
-$employees=get_employee_depart($depart);
 
 
+$page = isset($_GET['page']) ? $_GET['page'] : 1;
+$offset = ($page - 1) * 20;
+$total = count_employee_depart($depart);
+$employees = get_employee_depart($depart, $offset);
 ?>
 
 <!DOCTYPE html>
@@ -62,7 +65,29 @@ $employees=get_employee_depart($depart);
             </table>
         </div>
         
+        </table>
+        </div>
         
+        
+        <div class="text-center mt-4">
+            <?php if($page > 1): ?>
+                <a href="?depart=<?php echo $depart; ?>&page=<?php echo $page - 1; ?>" class="btn btn-secondary">
+                    Précédent
+                </a>
+            <?php endif; ?>
+            
+            <span class="mx-3">Page <?php echo $page; ?></span>
+            
+            <?php if($page * 20 < $total): ?>
+                <a href="?depart=<?php echo $depart; ?>&page=<?php echo $page + 1; ?>" class="btn btn-secondary">
+                    Suivant
+                </a>
+            <?php endif; ?>
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="index.php" class="btn btn-outline-secondary">Retour</a>
+        </div>
         
         
     </div>

@@ -30,8 +30,8 @@ function get_manager($dept_no){
     mysqli_free_result($news_req);
     return $result;
 }
-function get_employee_depart($depart){
-    $sql="select year(birth_date),first_name, last_name,dept_name,employees.emp_no from employees join dept_emp on employees.emp_no=dept_emp.emp_no join departments on dept_emp.dept_no=departments.dept_no where departments.dept_name='$depart'";
+function get_employee_depart($depart , $position){
+    $sql="select year(birth_date),first_name, last_name,dept_name,employees.emp_no from employees join dept_emp on employees.emp_no=dept_emp.emp_no join departments on dept_emp.dept_no=departments.dept_no where departments.dept_name='$depart' limit $position , 20 ";
     $news_req=mysqli_query(dbconnect(),$sql);
     $result=array();
     while($news=mysqli_fetch_assoc($news_req)){
@@ -77,5 +77,17 @@ function get_long($num){
     }
     mysqli_free_result($news_req);
     return $result;
+}
+function count_employee_depart($depart){
+    $sql = "SELECT COUNT(*) as total 
+            FROM employees 
+            JOIN dept_emp ON employees.emp_no = dept_emp.emp_no 
+            JOIN departments ON dept_emp.dept_no = departments.dept_no 
+            WHERE departments.dept_name = '$depart'";
+    
+    $news_req = mysqli_query(dbconnect(), $sql);
+    $result = mysqli_fetch_assoc($news_req);
+    mysqli_free_result($news_req);
+    return $result['total'];
 }
 ?>
