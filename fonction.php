@@ -1,0 +1,64 @@
+<?php
+function dbconnect(){
+    static $connect=null;
+    if($connect===null){
+        $connect=mysqli_connect('localhost','root','','employees');
+        if(!$connect){
+            die('erreur de connexion a la base de donnees :' .mysqli_connect_error());
+        }
+        mysqli_set_charset($connect,'utf8mb4');
+    }
+    return $connect;
+}
+function get_departments(){
+    $sql="select * from departments";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    $result=array();
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+function get_manager($dept_no){
+    $sql="select departments.dept_name ,departments.dept_no ,titles.emp_no ,titles.title , employees.first_name,employees.last_name from dept_manager join titles on titles.emp_no=dept_manager.emp_no join departments on departments.dept_no=dept_manager.dept_no  join employees on employees.emp_no=titles.emp_no  where dept_manager.dept_no='$dept_no'and title='Manager' and titles.from_date<='2026-06-10' and titles.to_date >='2026-06-10'   ;";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    $result=array();
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+function get_employee_depart($depart){
+    $sql="select year(birth_date),first_name, last_name,dept_name,employees.emp_no from employees join dept_emp on employees.emp_no=dept_emp.emp_no join departments on dept_emp.dept_no=departments.dept_no where departments.dept_name='$depart'";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    $result=array();
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+function get_one_employee($num){
+    $sql="select first_name,last_name,emp_no,year(birth_date),gender,hire_date from employees where emp_no='$num'";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    $result=array();
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+function get_salary($num){
+    $sql="select salary,salaries.from_date,salaries.to_date,title  from salaries join titles on titles.emp_no=salaries.emp_no where salaries.emp_no='$num' ";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    $result=array();
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
+
+?>
