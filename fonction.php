@@ -69,5 +69,13 @@ function get_nombre_emp($depart){
     mysqli_free_result($news_req);
     return $result;
 }
-
+function get_long($num){
+    $sql="select max( datediff(to_date,from_date) ),title from titles where titles.emp_no='$num' ";
+    $news_req=mysqli_query(dbconnect(),$sql);
+    while($news=mysqli_fetch_assoc($news_req)){
+        $result[]=$news;
+    }
+    mysqli_free_result($news_req);
+    return $result;
+}
 ?>

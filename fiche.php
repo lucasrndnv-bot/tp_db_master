@@ -4,6 +4,7 @@ $numero=$_GET["numero"];
 $info=get_one_employee($numero);
 $age= 2026 - $info[0]["year(birth_date)"] ;
 $salaries=get_salary($numero);
+$long=get_long($numero);
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +29,7 @@ $salaries=get_salary($numero);
     <p><b>AGE : </b><?php  echo $age ; ?></p>
     <p><b>GENDER : </b><?php echo $info[0]["gender"] ; ?></p>
     <p><b>HIRE DATE  : </b><?php echo $info[0]["hire_date"] ; ?></p>
-
+    <p><b>EMPLOI LE PLUS LONG  : </b><?php echo $long[0]["title"] ; ?></p>
 
     <h2>HISTORIQUE DES SALAIRE </h2>
      <table>
