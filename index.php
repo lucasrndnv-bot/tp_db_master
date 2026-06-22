@@ -1,7 +1,10 @@
 <?php 
 include("fonction.php");
 $departements=get_departments();
-
+$mess=' ';
+if(isset($_GET["message"])){
+    $mess=$_GET["message"];
+}
 ?>
 
 <!DOCTYPE html>
@@ -29,6 +32,7 @@ $departements=get_departments();
         </div>
         <div class="recherche">
             <a href="recherche.php">RECHERCHE</a>
+            <a href="tableau.php">NOMBRE EMPLOYEE ET SALAIRE MOYEN</a>
         </div>
         <div class="table-responsive shadow rounded">
             <table class="table table-bordered table-hover table-striped mb-0">
@@ -66,7 +70,7 @@ $departements=get_departments();
             </table>
         </div>
         
-       
+       <?php echo $mess ?>
     </div>
 </body>
 </html>

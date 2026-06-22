@@ -5,6 +5,7 @@ $info=get_one_employee($numero);
 $age= 2026 - $info[0]["year(birth_date)"] ;
 $salaries=get_salary($numero);
 $long=get_long($numero);
+
 ?>
 
 <!DOCTYPE html>
@@ -50,6 +51,15 @@ $long=get_long($numero);
         </tr>
          <?php } ?>
      </table>
-     <a href="index.php">RETOUR</a>
+     
+   
+     <div class="text-center mt-3">
+     <a href="change_depart.php?num=<?php echo $info[0]["emp_no"] ?>" class="btn btn-outline-secondary">CHANGER DE DEPARTEMENT</a>
+        </div>
+        
+        <div class="text-center mt-3">
+        <a href="index.php" class="btn btn-outline-secondary">RETOUR</a>
+        </div>
+        
 </body>
 </html>

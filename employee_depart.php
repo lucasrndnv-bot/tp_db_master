@@ -6,7 +6,7 @@ $depart=$_GET["depart"];
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $offset = ($page - 1) * 20;
 $total = count_employee_depart($depart);
-$employees = get_employee_depart($depart, $offset);
+$employees = get_employee_depart_POSITION($depart, $offset);
 ?>
 
 <!DOCTYPE html>
